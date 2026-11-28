@@ -112,6 +112,8 @@ const gameStarts = (function() {
             if (gameStarted) return;
             gameStarted = true;
 
+            emptySquaresMarked();
+
             const selectedRadioPlayWithOption = document.querySelector('input[name="radio-option-opponent"]:checked');
             if (selectedRadioPlayWithOption) {
                 selectedPlayAgainstOption = whoToPlayWith.getSelectedPlayAgainst(selectedRadioPlayWithOption.value);
@@ -125,6 +127,7 @@ const gameStarts = (function() {
             }
             
             activePlayerName = playerAs.getCurrentPlayerName(selectedPlayerOption);
+            console.log(activePlayerName);
 
             if (activePlayerName === "You") {
                 whoseTurnInfo.textContent = "Your turn:";
@@ -141,7 +144,7 @@ const gameStarts = (function() {
 
             activePlayer = 0;
             
-            clearForAnotherRound();
+            /*clearForAnotherRound();*/
         },
 
         getActivePlayAgainst: function() {
@@ -411,7 +414,7 @@ function displayWhenWinStreak(streak) {
     }
 }
 
-function clearForAnotherRound() {
+/*function clearForAnotherRound() {
     const allPlayers = game.getAllPlayers();
     allPlayers.forEach(player => {
         player.squaresMarked = [];
@@ -419,6 +422,13 @@ function clearForAnotherRound() {
     
     boardContainer.replaceChildren();
     boardGame();
+}*/
+
+function emptySquaresMarked() {
+    const allPlayers = game.getAllPlayers();
+    allPlayers.forEach(player => {
+        player.squaresMarked = [];
+    });
 }
 
 continueGame.addEventListener('click', () => {
@@ -439,6 +449,8 @@ document.addEventListener('click', (event) => {
             player.wins = 0;
             player.winStreak = 0;
         });
+
+        gameStarts.endGame();
         
         const defaultWhoToPlayWith = document.getElementById("radio-human-opponent");
         const defaultPlayerAs = document.getElementById("radio-player-one");
